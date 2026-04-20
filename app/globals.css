@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #0e0e0e;
-  --bg-surface: #161616;
-  --text-primary: #ffffff;
-  --text-muted: #a1a1a1;
+  --bg-page: #0b0b0b;
+  --bg-surface: #131313;
+  --bg-card-hover: #1a1a1a;
+  --text-primary: #f2f2f2;
+  --text-heading: #f2f2f2;
+  --text-muted: #a3a3a3;
+  /* Safety orange — use only for news dates & read-more (see components) */
   --accent-safety: #ff5f1f;
   --accent-cream: #f5f5dc;
 }
@@ -12,26 +15,44 @@
 @theme inline {
   --color-page: var(--bg-page);
   --color-surface: var(--bg-surface);
+  --color-card-hover: var(--bg-card-hover);
+  --color-bone: var(--text-heading);
   --color-muted: var(--text-muted);
   --color-accent: var(--accent-safety);
   --color-accent-cream: var(--accent-cream);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-ibm-mono);
-  --font-display: var(--font-bebas);
-  --font-editorial: var(--font-instrument);
+  /* Stack fallbacks after next/font variables so text stays stable while webfonts load */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, "SFMono-Regular", "Cascadia Code", monospace;
+  --font-display: var(--font-archivo-black), system-ui, sans-serif;
+  --font-editorial: var(--font-instrument), ui-serif, Georgia, "Times New Roman", serif;
+}
+
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  scrollbar-color: rgba(242, 242, 242, 0.35) transparent;
+}
+
+* {
+  scrollbar-width: thin;
 }
 
 body {
   background-color: var(--color-page);
   color: var(--text-primary);
+  position: relative;
+  overflow-x: hidden;
+  isolation: isolate;
 }
 
-.grain-overlay {
+/* Full-viewport matte grain (5%) — paper-like texture over charcoal */
+body::before {
+  content: "";
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 0;
   opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

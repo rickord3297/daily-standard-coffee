@@ -1,7 +1,11 @@
 {
-  "name": "dailystandardcoffee",
+  "name": "daily-standard-coffee",
   "version": "0.1.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rickord3297/daily-standard-coffee.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
