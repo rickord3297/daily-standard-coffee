@@ -1,11 +1,11 @@
 /**
- * Client-side cart stub — persists to sessionStorage and emits a window event
+ * Client-side cart stub: persists to sessionStorage and emits a window event
  * so checkout (Shopify, Stripe, etc.) can subscribe without refactoring UI.
  */
 export type CartLinePayload = {
   productId: string;
   name: string;
-  /** USD, dollars (not cents) — matches Product.price */
+  /** USD, dollars (not cents); matches Product.price */
   price: number;
   quantity: number;
 };

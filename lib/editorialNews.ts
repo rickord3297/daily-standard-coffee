@@ -1,4 +1,4 @@
-/** Technical news lines for the landing “What’s new” feed — swap for CMS later. */
+/** Technical news lines for the landing What's new feed; swap for CMS later. */
 
 export type EditorialNewsItem = {
   date: string;
@@ -21,7 +21,7 @@ export const EDITORIAL_NEWS: EditorialNewsItem[] = [
     date: "04.12.26",
     dateIso: "2026-04-12",
     title: "SUMATRA LOT 08",
-    description: "CUPPING NOTES LOCKED — RELEASE TBD.",
+    description: "CUPPING NOTES LOCKED. RELEASE TBD.",
     href: "/?category=beans",
   },
   {
@@ -35,7 +35,7 @@ export const EDITORIAL_NEWS: EditorialNewsItem[] = [
     date: "03.28.26",
     dateIso: "2026-03-28",
     title: "ROAST SCHEDULE",
-    description: "TWO-BATCH TUESDAYS — DEER PARK.",
+    description: "TWO-BATCH TUESDAYS, DEER PARK.",
     href: "/process",
   },
 ];

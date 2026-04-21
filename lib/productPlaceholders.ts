@@ -1,4 +1,4 @@
-/** Large, high-contrast Unsplash stand-ins — swap for production photography. */
+/** Large, high-contrast Unsplash stand-ins; swap for production photography. */
 
 export const PLACEHOLDER_BY_CATEGORY: Record<string, string> = {
   bean: "https://images.unsplash.com/photo-1587734190503-1eefeadf7168?auto=format&fit=crop&q=88&w=2400",

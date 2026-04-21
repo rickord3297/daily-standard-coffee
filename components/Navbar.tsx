@@ -4,11 +4,11 @@ export type ShopCategoryFilter = "beans" | "cold_brew" | "merch" | null;
 
 function navItemClass(active: boolean) {
   const base =
-    "group flex items-baseline gap-3 border border-white/10 bg-surface/40 py-3 pl-4 pr-3 text-left text-bone transition-[background-color,border-color,color] duration-200";
+    "group flex items-baseline gap-3 border py-3 pl-4 pr-3 text-left transition-[background-color,border-color,color,box-shadow] duration-200";
   if (active) {
-    return `${base} border-white/20 bg-card-hover hover:border-white/25`;
+    return `${base} border-accent-burnt/70 bg-accent-burnt/15 text-accent-burnt shadow-[inset_0_0_0_1px_rgba(184,74,26,0.35)] hover:border-accent-burnt hover:bg-accent-burnt/25 hover:text-accent-burnt`;
   }
-  return `${base} hover:border-white/20 hover:bg-card-hover hover:text-bone`;
+  return `${base} border-white/10 bg-surface/40 text-bone hover:border-white/20 hover:bg-card-hover hover:text-bone`;
 }
 
 function NavIndex({
@@ -22,7 +22,7 @@ function NavIndex({
     <span
       className={
         active
-          ? "min-w-[1.25rem] font-mono text-[10px] font-semibold tabular-nums text-bone transition-colors group-hover:text-bone"
+          ? "min-w-[1.25rem] font-mono text-[10px] font-semibold tabular-nums text-inherit transition-colors"
           : "min-w-[1.25rem] font-mono text-[10px] tabular-nums text-muted transition-colors group-hover:text-bone"
       }
     >
@@ -38,6 +38,8 @@ type NavbarProps = {
 };
 
 export function Navbar({ activeCategory, processActive = false }: NavbarProps) {
+  const homeActive = activeCategory === null && !processActive;
+
   return (
     <header className="flex w-full shrink-0 flex-col border-b border-white/10 md:sticky md:top-0 md:h-dvh md:max-h-dvh md:w-[min(18.5rem,100%)] md:shrink-0 md:overflow-y-auto md:border-b-0 md:border-r md:border-white/10">
       <Link
@@ -50,19 +52,29 @@ export function Navbar({ activeCategory, processActive = false }: NavbarProps) {
           Standard
         </span>
         <span className="mt-1.5 block font-mono text-[9px] font-medium uppercase tracking-[0.32em] text-muted md:mt-2 md:text-[10px] md:tracking-[0.35em]">
-          Coffee — Roastery
+          Coffee / Roastery
         </span>
       </Link>
 
-      <p className="border-b border-white/10 px-3 py-2 font-mono text-[9px] font-medium uppercase leading-snug tracking-[0.18em] text-muted md:px-4 md:py-2.5 md:text-[10px] md:tracking-[0.2em]">
-        Utilitarian supply. // Est. 2025.
-      </p>
-
       <nav className="flex flex-col gap-0 p-2 md:p-4" aria-label="Primary">
         <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.35em] text-muted md:mb-3">
-          Shop by department
+          Home &amp; shop
         </p>
         <ul className="flex flex-col gap-2">
+          <li>
+            <Link
+              href="/"
+              className={navItemClass(homeActive)}
+              aria-current={homeActive ? "page" : undefined}
+            >
+              <NavIndex active={homeActive}>00</NavIndex>
+              <span
+                className={`font-display text-lg uppercase leading-none tracking-[0.02em] transition-colors ${homeActive ? "" : "group-hover:text-bone"}`}
+              >
+                Home
+              </span>
+            </Link>
+          </li>
           <li>
             <Link
               href="/?category=beans"
@@ -70,7 +82,9 @@ export function Navbar({ activeCategory, processActive = false }: NavbarProps) {
               aria-current={activeCategory === "beans" ? "page" : undefined}
             >
               <NavIndex active={activeCategory === "beans"}>01</NavIndex>
-              <span className="font-display text-lg uppercase leading-none tracking-[0.02em] transition-colors group-hover:text-bone">
+              <span
+                className={`font-display text-lg uppercase leading-none tracking-[0.02em] transition-colors ${activeCategory === "beans" ? "" : "group-hover:text-bone"}`}
+              >
                 The Beans
               </span>
             </Link>
@@ -84,7 +98,9 @@ export function Navbar({ activeCategory, processActive = false }: NavbarProps) {
               }
             >
               <NavIndex active={activeCategory === "cold_brew"}>02</NavIndex>
-              <span className="font-display text-lg uppercase leading-none tracking-[0.02em] transition-colors group-hover:text-bone">
+              <span
+                className={`font-display text-lg uppercase leading-none tracking-[0.02em] transition-colors ${activeCategory === "cold_brew" ? "" : "group-hover:text-bone"}`}
+              >
                 The Cans
               </span>
             </Link>
@@ -96,7 +112,9 @@ export function Navbar({ activeCategory, processActive = false }: NavbarProps) {
               aria-current={activeCategory === "merch" ? "page" : undefined}
             >
               <NavIndex active={activeCategory === "merch"}>03</NavIndex>
-              <span className="font-display text-lg uppercase leading-none tracking-[0.02em] transition-colors group-hover:text-bone">
+              <span
+                className={`font-display text-lg uppercase leading-none tracking-[0.02em] transition-colors ${activeCategory === "merch" ? "" : "group-hover:text-bone"}`}
+              >
                 The Merch
               </span>
             </Link>
@@ -108,7 +126,9 @@ export function Navbar({ activeCategory, processActive = false }: NavbarProps) {
               aria-current={processActive ? "page" : undefined}
             >
               <NavIndex active={processActive}>04</NavIndex>
-              <span className="font-display text-lg uppercase leading-none tracking-[0.02em] transition-colors group-hover:text-bone">
+              <span
+                className={`font-display text-lg uppercase leading-none tracking-[0.02em] transition-colors ${processActive ? "" : "group-hover:text-bone"}`}
+              >
                 Our Process
               </span>
             </Link>

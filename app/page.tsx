@@ -84,10 +84,10 @@ export default async function Home({ searchParams }: PageProps) {
   let error: { message: string } | null = null;
 
   if (category) {
-    // public.products — category column uses enum product_category (e.g. bean, cold_brew, merch)
+    // public.products: category column uses enum product_category (e.g. bean, cold_brew, merch)
     let query = supabase.from("products").select("*").order("name");
 
-    // DB enum `product_category` uses `bean` (singular), not `beans` — listing both
+    // DB enum `product_category` uses `bean` (singular), not `beans`; listing both
     // in `.in()` makes PostgREST reject the whole filter with an enum cast error.
     if (category === "beans") {
       query = query.eq("category", "bean");
@@ -116,7 +116,7 @@ export default async function Home({ searchParams }: PageProps) {
     category === "beans"
       ? "Single-origin staples"
       : category === "cold_brew"
-        ? "Functional series — RTD"
+        ? "Functional series, RTD"
         : category === "merch"
           ? "Gear & goods"
           : "Catalog";
@@ -156,13 +156,13 @@ export default async function Home({ searchParams }: PageProps) {
                 Daily Standard.
               </h1>
               <p className="mt-1.5 max-w-xl font-editorial text-[0.8125rem] font-normal italic leading-snug text-muted md:text-base">
-                The standard is the story — proof over posture.
+                The standard is the story: proof over posture.
               </p>
               <div className="mt-2 max-w-2xl space-y-2 font-sans text-xs font-normal leading-relaxed text-muted md:mt-3 md:text-[0.8125rem]">
                 <p>
                   We roast with an intellectually honest lens: utilitarian
                   systems, transparent sourcing, and small-batch discipline. No
-                  theater — just repeatable quality you can taste and trace.
+                  theater, just repeatable quality you can taste and trace.
                 </p>
                 <p>
                   Every release is built like a technical brief: specs in mono,
@@ -194,7 +194,7 @@ export default async function Home({ searchParams }: PageProps) {
                       </time>
                       <span className="text-muted">{" // "}</span>
                       <span>
-                        {item.title} — {item.description}
+                        {item.title} · {item.description}
                       </span>
                     </p>
                     <Link
@@ -232,7 +232,7 @@ export default async function Home({ searchParams }: PageProps) {
           <p className="max-w-md font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-muted md:text-right">
             {category
               ? "Alert >>> New drops stack here. Prices in USD. Specs in mono."
-              : "Beans, cans, merch — three lines, one roastery."}
+              : "Beans, cans, merch: three lines, one roastery."}
           </p>
         </header>
 
@@ -264,7 +264,7 @@ export default async function Home({ searchParams }: PageProps) {
                 >
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-muted">
-                      Functional series — RTD
+                      Functional series, RTD
                     </p>
                     <h3 className="mt-3 font-display text-xl uppercase leading-[0.95] tracking-[-0.02em] text-bone transition-colors group-hover:text-bone md:mt-4 md:text-2xl">
                       The Cans

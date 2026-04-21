@@ -42,7 +42,7 @@ export function ProductCard({ product, imageUrl }: ProductCardProps) {
           {!imageUrl ? (
             <div className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-page/95 via-page/40 to-transparent p-4 pt-20">
               <span className="font-mono text-[9px] font-medium uppercase tracking-[0.28em] text-bone/90">
-                &gt;&gt;&gt; Placeholder — {showProtein ? "Can mockup" : "Bean macro"}
+                &gt;&gt;&gt; Placeholder: {showProtein ? "Can mockup" : "Bean macro"}
               </span>
             </div>
           ) : null}

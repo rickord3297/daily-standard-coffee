@@ -7,8 +7,10 @@
   --text-primary: #f2f2f2;
   --text-heading: #f2f2f2;
   --text-muted: #a3a3a3;
-  /* Safety orange — use only for news dates & read-more (see components) */
+  /* Safety orange: use only for news dates & read-more (see components) */
   --accent-safety: #ff5f1f;
+  /* Burnt orange: active nav / current page (see Navbar) */
+  --accent-burnt: #b84a1a;
   --accent-cream: #f5f5dc;
 }
 
@@ -19,6 +21,7 @@
   --color-bone: var(--text-heading);
   --color-muted: var(--text-muted);
   --color-accent: var(--accent-safety);
+  --color-accent-burnt: var(--accent-burnt);
   --color-accent-cream: var(--accent-cream);
   /* Stack fallbacks after next/font variables so text stays stable while webfonts load */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -45,7 +48,7 @@ body {
   isolation: isolate;
 }
 
-/* Full-viewport matte grain (5%) — paper-like texture over charcoal */
+/* Full-viewport matte grain (5%), paper-like texture over charcoal */
 body::before {
   content: "";
   pointer-events: none;
